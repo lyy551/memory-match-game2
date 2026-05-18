@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>心忆配对</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 标题区域 -->
+    <div class="header">
+      <h1 class="title">💕 心忆配对 💕</h1>
+      <p class="subtitle">用心记忆，用心去爱</p>
+    </div>
+
+    <!-- 难度选择区域 -->
+    <div class="difficulty-section">
+      <h2 class="section-title">选择难度</h2>
+      <div class="difficulty-grid">
+        <div
+          class="difficulty-card"
+          data-difficulty="easy"
+          onclick="selectDifficulty('easy')"
+        >
+          <div class="difficulty-icon">🌱</div>
+          <h3 class="difficulty-name">简单</h3>
+          <p class="difficulty-desc">适合新手入门</p>
+          <div class="difficulty-info">
+            <span>8对卡片</span>
+            <span>20次翻牌</span>
+          </div>
+          <div class="progress-badge" id="easy-progress" style="display: none;">
+            继续游戏
+          </div>
+        </div>
+
+        <div
+          class="difficulty-card"
+          data-difficulty="normal"
+          onclick="selectDifficulty('normal')"
+        >
+          <div class="difficulty-icon">🌸</div>
+          <h3 class="difficulty-name">正常</h3>
+          <p class="difficulty-desc">进阶休闲挑战</p>
+          <div class="difficulty-info">
+            <span>12对卡片</span>
+            <span>32次翻牌</span>
+          </div>
+          <div class="progress-badge" id="normal-progress" style="display: none;">
+            继续游戏
+          </div>
+        </div>
+
+        <div
+          class="difficulty-card"
+          data-difficulty="hard"
+          onclick="selectDifficulty('hard')"
+        >
+          <div class="difficulty-icon">🌹</div>
+          <h3 class="difficulty-name">困难</h3>
+          <p class="difficulty-desc">高阶记忆挑战</p>
+          <div class="difficulty-info">
+            <span>16对卡片</span>
+            <span>45次翻牌</span>
+          </div>
+          <div class="progress-badge" id="hard-progress" style="display: none;">
+            继续游戏
+          </div>
+        </div>
+
+        <div
+          class="difficulty-card timed-card"
+          data-difficulty="timed"
+          onclick="selectDifficulty('timed')"
+        >
+          <div class="difficulty-icon">⏱️</div>
+          <h3 class="difficulty-name">计时挑战</h3>
+          <p class="difficulty-desc">2分钟内完成挑战</p>
+          <div class="difficulty-info">
+            <span>12对卡片</span>
+            <span>不限翻牌</span>
+          </div>
+          <div class="timed-badge">🔥 速度之星</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 游戏说明 -->
+    <div class="how-to-play">
+      <h3>🎮 游戏玩法</h3>
+      <p>点击卡片翻开，找到所有配对的爱心～</p>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+      <p>用心记忆，用心去爱 💖</p>
+    </div>
+  </div>
+
+  <script src="utils/gameConfig.js"></script>
+  <script src="utils/AudioManager.js"></script>
+  <script src="utils/MemoryGame.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

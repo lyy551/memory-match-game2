@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>心忆配对 - 游戏</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 游戏头部 -->
+    <div class="game-header">
+      <button class="back-btn" onclick="goBack()">← 返回</button>
+      <div class="game-title">💕 心忆配对</div>
+      <button class="sound-btn" id="sound-btn" onclick="toggleSound()">🔊</button>
+    </div>
+
+    <!-- 难度显示 -->
+    <div class="difficulty-badge" id="difficulty-badge">简单模式</div>
+
+    <!-- 卡片区域 -->
+    <div class="cards-container" id="cards-container"></div>
+
+    <!-- 游戏统计 -->
+    <div class="game-stats">
+      <!-- 计时器显示（计时模式专用） -->
+      <div class="stat-box timer-box" id="timer-box" style="display: none;">
+        <div class="stat-icon">⏱️</div>
+        <div class="stat-label">剩余时间</div>
+        <div class="stat-value" id="remaining-time">2:00</div>
+      </div>
+
+      <!-- 剩余翻牌（普通模式） -->
+      <div class="stat-box flips-box" id="flips-box">
+        <div class="stat-icon">🎯</div>
+        <div class="stat-label">剩余翻牌</div>
+        <div class="stat-value" id="remaining-flips">20</div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-icon">💕</div>
+        <div class="stat-label">配对成功</div>
+        <div class="stat-value" id="matched-pairs">0/<span id="total-pairs">8</span></div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-icon">🔥</div>
+        <div class="stat-label">连胜</div>
+        <div class="stat-value" id="streak-count">0</div>
+      </div>
+
+      <!-- 提示按钮（计时模式专用） -->
+      <div class="stat-box hint-box" id="hint-box" style="display: none;">
+        <button class="hint-btn" id="hint-btn" onclick="useHint()">
+          💡 提示
+        </button>
+        <div class="stat-label">花费1次翻牌</div>
+      </div>
+    </div>
+
+    <!-- 重新开始按钮 -->
+    <div class="restart-section">
+      <button class="btn btn-primary" onclick="restartGame()">🔄 重新开始</button>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+      <p>用心记忆，用心去爱 💖</p>
+    </div>
+  </div>
+
+  <!-- 庆祝粒子效果容器 -->
+  <div class="particles-container" id="particles-container"></div>
+
+  <!-- 结果弹窗 -->
+  <div class="result-overlay" id="result-overlay" style="display: none;">
+    <div class="result-modal">
+      <div class="result-icon" id="result-icon">🎉</div>
+      <h2 class="result-title" id="result-title">恭喜通关！</h2>
+      <p class="result-message" id="result-message">爱是用心记住，所以你赢啦～</p>
+      <div class="result-stats">
+        <div class="stat-item">
+          <div class="stat-value" id="final-matched">8</div>
+          <div class="stat-label">配对成功</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="final-flips">15</div>
+          <div class="stat-label" id="final-flips-label">剩余翻牌</div>
+        </div>
+      </div>
+
+      <!-- 成就展示区域 -->
+      <div class="achievements-section" id="achievements-section" style="display: none;">
+        <div class="achievements-title">🏆 新获得的成就</div>
+        <div class="new-achievements" id="new-achievements"></div>
+      </div>
+
+      <!-- 按钮区域 -->
+      <div class="result-buttons">
+        <button class="btn btn-secondary" onclick="showAllAchievements()">🏆 成就</button>
+        <button class="btn btn-primary" onclick="restartGame()">🔄 再来一局</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 成就弹窗 -->
+  <div class="result-overlay" id="achievements-overlay" style="display: none;">
+    <div class="achievements-modal">
+      <div class="achievements-modal-header">
+        <h2>🏆 成就列表</h2>
+        <button class="close-btn" onclick="closeAchievementsModal()">×</button>
+      </div>
+      <div class="achievements-list" id="achievements-list"></div>
+      <div class="achievements-footer">
+        <button class="btn btn-primary" onclick="closeAchievementsModal()">继续游戏</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="utils/gameConfig.js"></script>
+  <script>console.log('gameConfig loaded:', window.GameConfig)</script>
+  <script src="utils/AudioManager.js"></script>
+  <script>console.log('AudioManager loaded')</script>
+  <script src="utils/MemoryGame.js"></script>
+  <script>console.log('MemoryGame loaded')</script>
+  <script src="utils/AchievementManager.js"></script>
+  <script>console.log('AchievementManager loaded')</script>
+  <script src="game.js"></script>
+</body>
+</html>
